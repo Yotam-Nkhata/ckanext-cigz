@@ -1,0 +1,7 @@
+cigz-theme:
+  output: ckanext-cigz/%(version)s_cigz-theme.css
+  extra:
+    preload:
+      - base/main
+  contents:
+    - css/cigz.css

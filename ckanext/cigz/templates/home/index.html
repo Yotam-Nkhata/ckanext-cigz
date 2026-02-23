@@ -1,35 +1,78 @@
 {% ckan_extends %}
 
-{% block subtitle %}{{ _("Welcome") }} - CIGZambia Open Data Portal{% endblock %}
-
 {% block promoted %}
-<div class="container-fluid" style="text-align:center; padding: 50px 20px; background: linear-gradient(135deg, #339E35 0%, #2a7d2e 100%); color: white; margin-bottom: 30px;">
-  <h1 style="font-size: 2.8em; font-weight: 700; margin-bottom: 15px;">
-    CIGZambia Open Data Portal
-  </h1>
-  <p style="font-size: 1.3em; max-width: 700px; margin: 0 auto 30px;">
-    Discover, access, and share government datasets for transparency, research, and innovation.
-  </p>
-  {% snippet 'home/snippets/search.html' %}
-</div>
+  <div class="cigz-hero">
+    <div class="container">
+      <div class="hero-content">
+        <img src="/images/cigz-logo.png" alt="CIGZambia" class="hero-logo">
+        <h1 class="hero-title">CIGZambia Open Data Portal</h1>
+        <p class="hero-subtitle">
+          Making Cities Work For All — Empowering transparency through open data
+        </p>
+        <div class="hero-search">
+          <form action="{{ h.url_for('dataset.search') }}" method="GET" class="search-form">
+            <div class="input-group">
+              <input type="text" class="form-control input-lg" name="q"
+                     placeholder="Search datasets..." autocomplete="off">
+              <span class="input-group-btn">
+                <button class="btn btn-primary btn-lg" type="submit">
+                  <i class="fa fa-search"></i> Search
+                </button>
+              </span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 {% endblock %}
 
 {% block secondary_content %}
-<div class="module module-narrow module-shallow">
-  <h2 class="module-heading">About This Portal</h2>
-  <div class="module-content">
-    <p>The CIGZambia Open Data Portal provides free access to datasets across health, agriculture, education, economy, and more.</p>
+  <!-- Portal Statistics -->
+  {% set stats = h.cigz_get_portal_stats() %}
+  <div class="cigz-stats">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 stat-card">
+          <div class="stat-icon"><i class="fa fa-database fa-3x"></i></div>
+          <div class="stat-number">{{ stats.dataset_count }}</div>
+          <div class="stat-label">Datasets</div>
+        </div>
+        <div class="col-md-4 stat-card">
+          <div class="stat-icon"><i class="fa fa-building fa-3x"></i></div>
+          <div class="stat-number">{{ stats.organization_count }}</div>
+          <div class="stat-label">Organizations</div>
+        </div>
+        <div class="col-md-4 stat-card">
+          <div class="stat-icon"><i class="fa fa-folder-open fa-3x"></i></div>
+          <div class="stat-number">{{ stats.group_count }}</div>
+          <div class="stat-label">Categories</div>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
 
-<div class="module module-narrow module-shallow">
-  <h2 class="module-heading">Quick Links</h2>
-  <div class="module-content">
-    <ul>
-      <li><a href="/dataset">Browse Datasets</a></li>
-      <li><a href="/organization">Organizations</a></li>
-      <li><a href="/group">Topics</a></li>
-    </ul>
+  <!-- Featured Datasets -->
+  {% set datasets = h.cigz_get_featured_datasets(3) %}
+  {% if datasets %}
+  <div class="cigz-featured">
+    <div class="container">
+      <h2><i class="fa fa-star"></i> Featured Datasets</h2>
+      <div class="row">
+        {% for pkg in datasets %}
+        <div class="col-md-4">
+          <div class="dataset-card">
+            <h4><a href="{{ h.url_for('dataset.read', id=pkg.name) }}">{{ pkg.title }}</a></h4>
+            <p>{{ h.truncate(pkg.notes or '', length=120) }}</p>
+            <div class="dataset-meta">
+              <span class="label label-primary">{{ pkg.organization.title if pkg.organization else 'N/A' }}</span>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
   </div>
-</div>
+  {% endif %}
 {% endblock %}
+

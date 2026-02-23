@@ -1,0 +1,166 @@
+/* ============================================
+   CIGZambia Open Data Portal - Custom Theme
+   ============================================ */
+
+/* Zambian-inspired color palette */
+:root {
+  --cigz-green: #198754;       /* Zambian green */
+  --cigz-dark-green: #146c43;
+  --cigz-orange: #e67e22;      /* Zambian copper */
+  --cigz-black: #1a1a2e;
+  --cigz-white: #ffffff;
+  --cigz-light-gray: #f8f9fa;
+}
+
+/* --- Navbar --- */
+.navbar-inverse {
+  background-color: var(--cigz-green) !important;
+  border-color: var(--cigz-dark-green) !important;
+}
+.navbar-inverse .navbar-brand,
+.navbar-inverse .navbar-nav > li > a {
+  color: var(--cigz-white) !important;
+}
+.navbar-inverse .navbar-nav > li > a:hover {
+  background-color: var(--cigz-dark-green) !important;
+}
+
+/* --- Hero Section --- */
+.cigz-hero {
+  background: linear-gradient(135deg, var(--cigz-green) 0%, var(--cigz-black) 100%);
+  color: white;
+  padding: 60px 0;
+  text-align: center;
+  margin-bottom: 30px;
+}
+.cigz-hero .hero-title {
+  font-size: 2.8em;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+.cigz-hero .hero-subtitle {
+  font-size: 1.3em;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+.cigz-hero .search-form .form-control {
+  height: 50px;
+  font-size: 1.1em;
+  border-radius: 25px 0 0 25px;
+  border: none;
+}
+.cigz-hero .search-form .btn {
+  height: 50px;
+  border-radius: 0 25px 25px 0;
+  background-color: var(--cigz-orange);
+  border-color: var(--cigz-orange);
+  font-size: 1.1em;
+  padding: 0 25px;
+}
+
+/* --- Stats Section --- */
+.cigz-stats {
+  background: var(--cigz-light-gray);
+  padding: 40px 0;
+  margin-bottom: 30px;
+}
+.stat-card {
+  text-align: center;
+  padding: 20px;
+}
+.stat-icon {
+  color: var(--cigz-green);
+  margin-bottom: 10px;
+}
+.stat-number {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: var(--cigz-black);
+}
+.stat-label {
+  font-size: 1.1em;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- Featured Datasets --- */
+.cigz-featured {
+  padding: 30px 0;
+}
+.cigz-featured h2 {
+  color: var(--cigz-green);
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+.dataset-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  transition: box-shadow 0.3s ease;
+  min-height: 180px;
+}
+.dataset-card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.dataset-card h4 a {
+  color: var(--cigz-green);
+  text-decoration: none;
+}
+.dataset-card h4 a:hover {
+  color: var(--cigz-dark-green);
+}
+.dataset-meta {
+  margin-top: 10px;
+  font-size: 0.9em;
+}
+
+/* --- Footer --- */
+.site-footer {
+  background: var(--cigz-black) !important;
+  color: #ccc;
+  padding: 40px 0 20px;
+}
+.site-footer h4 {
+  color: var(--cigz-orange);
+  margin-bottom: 15px;
+}
+.site-footer a {
+  color: #aaa;
+}
+.site-footer a:hover {
+  color: var(--cigz-orange);
+}
+
+/* --- Buttons --- */
+.btn-primary {
+  background-color: var(--cigz-green) !important;
+  border-color: var(--cigz-dark-green) !important;
+}
+.btn-primary:hover {
+  background-color: var(--cigz-dark-green) !important;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .cigz-hero .hero-title {
+    font-size: 1.8em;
+  }
+  .cigz-hero {
+    padding: 40px 0;
+  }
+  .stat-number {
+    font-size: 2em;
+  }
+}
+
+/* --- Hero Logo --- */
+.hero-logo {
+  max-width: 250px;
+  height: auto;
+  margin-bottom: 20px;
+  filter: brightness(0) invert(1);  /* Makes dark logo white on dark background */
+}
