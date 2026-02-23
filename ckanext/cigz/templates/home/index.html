@@ -1,0 +1,35 @@
+{% ckan_extends %}
+
+{% block subtitle %}{{ _("Welcome") }} - CIGZambia Open Data Portal{% endblock %}
+
+{% block promoted %}
+<div class="container-fluid" style="text-align:center; padding: 50px 20px; background: linear-gradient(135deg, #339E35 0%, #2a7d2e 100%); color: white; margin-bottom: 30px;">
+  <h1 style="font-size: 2.8em; font-weight: 700; margin-bottom: 15px;">
+    CIGZambia Open Data Portal
+  </h1>
+  <p style="font-size: 1.3em; max-width: 700px; margin: 0 auto 30px;">
+    Discover, access, and share government datasets for transparency, research, and innovation.
+  </p>
+  {% snippet 'home/snippets/search.html' %}
+</div>
+{% endblock %}
+
+{% block secondary_content %}
+<div class="module module-narrow module-shallow">
+  <h2 class="module-heading">About This Portal</h2>
+  <div class="module-content">
+    <p>The CIGZambia Open Data Portal provides free access to datasets across health, agriculture, education, economy, and more.</p>
+  </div>
+</div>
+
+<div class="module module-narrow module-shallow">
+  <h2 class="module-heading">Quick Links</h2>
+  <div class="module-content">
+    <ul>
+      <li><a href="/dataset">Browse Datasets</a></li>
+      <li><a href="/organization">Organizations</a></li>
+      <li><a href="/group">Topics</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

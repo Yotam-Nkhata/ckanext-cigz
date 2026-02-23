@@ -1,0 +1,19 @@
+# cigz-js:
+#   filter: rjsmin
+#   output: ckanext-cigz/%(version)s-cigz.js
+#   contents:
+#     - js/cigz.js
+#   extra:
+#     preload:
+#       - base/main
+
+# cigz-css:
+#   filter: cssrewrite
+#   output: ckanext-cigz/%(version)s-cigz.css
+#   contents:
+#     - css/cigz.css
+
+cigz_theme_css:
+  output: ckanext-cigz/%(version)s_cigz_theme.css
+  contents:
+    - css/cigz_theme.css

@@ -1,0 +1,120 @@
+/* ===== CIGZambia Open Data Portal Theme ===== */
+
+:root {
+  --cigz-black: #1a1a1a;
+  --cigz-red: #CE1126;
+  --cigz-green: #339E35;
+  --cigz-white: #FFFFFF;
+  --cigz-dark-green: #2a7d2e;
+  --cigz-light-gray: #f5f5f5;
+}
+
+/* ===== Header / Navbar ===== */
+.navbar-inverse {
+  background-color: var(--cigz-green) !important;
+  border-color: var(--cigz-dark-green) !important;
+}
+
+.navbar-inverse .navbar-nav > li > a {
+  color: var(--cigz-white) !important;
+  font-weight: 500;
+}
+
+.navbar-inverse .navbar-nav > li > a:hover {
+  background-color: var(--cigz-dark-green) !important;
+}
+
+.navbar-inverse .navbar-brand {
+  color: var(--cigz-white) !important;
+}
+
+/* ===== Top bar ===== */
+.account-masthead {
+  background-color: var(--cigz-black) !important;
+}
+
+.account-masthead a {
+  color: #ccc !important;
+}
+
+.account-masthead a:hover {
+  color: var(--cigz-white) !important;
+}
+
+/* ===== Homepage Banner ===== */
+.homepage .module-search {
+  background-color: var(--cigz-green);
+  padding: 40px 0;
+}
+
+.homepage .module-search .heading {
+  color: var(--cigz-white);
+  font-size: 2.2em;
+  font-weight: 700;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+  background-color: var(--cigz-green) !important;
+  border-color: var(--cigz-dark-green) !important;
+  color: var(--cigz-white) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--cigz-dark-green) !important;
+}
+
+.btn-danger {
+  background-color: var(--cigz-red) !important;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background-color: var(--cigz-black) !important;
+  color: var(--cigz-white) !important;
+  padding: 30px 0;
+}
+
+.site-footer a {
+  color: #8fdf91 !important;
+}
+
+.site-footer a:hover {
+  color: var(--cigz-white) !important;
+}
+
+/* ===== Dataset Cards ===== */
+.dataset-list .dataset-item {
+  border-left: 4px solid var(--cigz-green);
+  margin-bottom: 15px;
+  padding: 15px;
+  background: var(--cigz-white);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.dataset-list .dataset-item:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* ===== Search bar ===== */
+.search-form .search-input.search-giant input {
+  border: 2px solid var(--cigz-green);
+  border-radius: 4px;
+}
+
+/* ===== Page heading ===== */
+.page-heading {
+  color: var(--cigz-black);
+  border-bottom: 3px solid var(--cigz-green);
+  padding-bottom: 10px;
+}
+
+.label-primary {
+  background-color: var(--cigz-green) !important;
+}
+
+.navbar-brand img {
+  max-height: 45px;
+  margin-top: -8px;
+}
